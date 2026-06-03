@@ -266,6 +266,27 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 **Use `loaderData`, not `data`** - the `data` parameter is deprecated.
 
+### JSON-LD structured data
+
+**Use the `script:ld+json` descriptor for JSON-LD, not hand-rolled `<script>` injection** - `<Meta/>` serializes and escapes the object and renders the `<script type="application/ld+json">` tag:
+
+```tsx
+export function meta({ loaderData }: Route.MetaArgs) {
+  return [
+    { title: loaderData.product.name },
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: loaderData.product.name,
+      },
+    },
+  ];
+}
+```
+
+Multiple `script:ld+json` descriptors in one array all render. Since the matched route's `meta` replaces its ancestors', per-route JSON-LD works naturally — but site-wide blocks must render from the root layout's JSX instead.
+
 ---
 
 ## `links`
