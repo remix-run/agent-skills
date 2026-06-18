@@ -1,3 +1,18 @@
+> [!WARNING]
+> This skills repo has been archived in favor of:
+> 1. Putting the React Router Agent Skill directly in the [remix-run/react-router repo](https://github.com/remix-run/react-router/tree/main/.agents/skills/react-router).
+> 2. Publishing our official docs in `node_modules`
+> 3. Making the Skill much leaner and encouraging Agents to use those docs in `node_modules` directly
+>
+> To learn more, check out [this discussion](https://github.com/remix-run/react-router/discussions/15099) or watch [this explainer video](https://www.youtube.com/watch?v=KA9_vhZpOtk))
+> 
+> To add the new skill to your project, simply run:
+> 
+> `npx skills add https://github.com/remix-run/react-router --skill react-router`
+> 
+> Moving forward, adding the Agent Skill will be part of React Router's CLI when initiating a new project
+
+
 # Agent Skills
 
 [Agent Skills](https://agentskills.io) for building web applications.
